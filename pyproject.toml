@@ -6,10 +6,7 @@ authors = [
     { name = "Osvaldo Santana Neto", email = "safari-tabs@osantana.me" }
 ]
 requires-python = ">=3.13"
-dependencies = [
-    "pyobjc-framework-Cocoa",
-    "pyobjc-framework-ApplicationServices",
-]
+dependencies = []
 
 [project.scripts]
 safari-tabs = "tabs.cli:main"

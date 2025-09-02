@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Iterable
 
 
-DEFAULT_DB = str(Path.home() / "Library/Safari/CloudTabs.db")
+DEFAULT_DB = str(Path.home() / "Library/Containers/com.apple.Safari/Data/Library/Safari/CloudTabs.db")
 
 def connect_db(db_path: str) -> sqlite3.Connection:
     if not os.path.exists(db_path):
