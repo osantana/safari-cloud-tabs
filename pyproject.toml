@@ -1,0 +1,15 @@
+[project]
+name = "safari-tabs"
+version = "0.1.0"
+description = "A command-line tool for managing Safari tabs"
+authors = [
+    { name = "Osvaldo Santana Neto", email = "safari-tabs@osantana.me" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pyobjc-framework-Cocoa",
+    "pyobjc-framework-ApplicationServices",
+]
+
+[project.scripts]
+safari-tabs = "tabs.cli:main"
