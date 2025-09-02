@@ -60,7 +60,7 @@ def fetch_urls(
     LEFT JOIN cloud_tab_devices d ON c.device_uuid = d.device_uuid
     {where}
     GROUP BY url
-    ORDER BY d.device_name NULLS LAST, c.position, c.url;
+    ORDER BY d.device_name NULLS LAST, c.position DESC;
     {limit_clause}
     """
 
