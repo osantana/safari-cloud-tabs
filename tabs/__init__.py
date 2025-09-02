@@ -1,1 +1,0 @@
-"""Safari tabs management package."""

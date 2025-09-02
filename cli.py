@@ -1,5 +1,3 @@
-"""CLI entry point for safari-tabs command."""
-
 import argparse
 import os
 import sqlite3
@@ -101,6 +99,68 @@ def open_all(urls: Iterable[str], controller, delay: float, new_tab: bool = True
             print(f"Failed opening {url}: {exc}", file=sys.stderr)
         time.sleep(max(0.0, delay))
     return count
+
+
+import subprocess
+
+def get_safari_tabs_state():
+    script = """
+    set safariState to ""
+    tell application "Safari"
+        repeat with w in windows
+            repeat with t in tabs of w
+                set safariState to safariState & (URL of t as text) & linefeed
+            end repeat
+        end repeat
+    end tell
+    return safariState
+    """
+    try:
+        result = subprocess.run(
+            ["osascript", "-e", script],
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        tabs = result.stdout.strip().split("\n")
+        return [tab for tab in tabs if tab]
+    except subprocess.CalledProcessError as e:
+        print("Failed to fetch Safari tabs:", e)
+        return []
+
+
+def close_safari():
+    script = 'tell application "Safari" to quit'
+    try:
+        subprocess.run(["osascript", "-e", script], check=True)
+        time.sleep(2)
+    except subprocess.CalledProcessError as e:
+        print("Failed to terminate Safari:", e)
+
+
+def reopen_safari_with_tabs(tabs):
+    script = 'tell application "Safari" to activate\n'
+    script += "delay 2\n"  # Wait for Safari to fully load
+    for tab in tabs:
+        script += f'tell application "Safari" to open location "{tab}"\n'
+    try:
+        subprocess.run(["osascript", "-e", script], check=True)
+    except subprocess.CalledProcessError as e:
+        print("Failed to reopen Safari with tabs:", e)
+
+def restart_safari_gracefully():
+    tabs = get_safari_tabs_state()
+    if not tabs:
+        print("No tabs found or failed to fetch tabs.")
+        return
+
+    print(f"Found {len(tabs)} tabs to restore.")
+    close_safari()
+
+    print("Reopening Safari...")
+    reopen_safari_with_tabs(tabs)
+    print("Safari has been restarted with previous tabs restored.")
+
 
 def main():
     ap = argparse.ArgumentParser(
