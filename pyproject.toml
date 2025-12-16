@@ -5,8 +5,11 @@ description = "A command-line tool for managing Safari tabs"
 authors = [
     { name = "Osvaldo Santana Neto", email = "safari-tabs@osantana.me" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 dependencies = []
 
 [project.scripts]
 safari-tabs = "tabs.cli:main"
+
+[tool.uv]
+package = true

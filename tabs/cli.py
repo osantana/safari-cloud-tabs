@@ -1,6 +1,7 @@
 import argparse
 import os
 import sqlite3
+import subprocess
 import sys
 import time
 import webbrowser
@@ -49,7 +50,7 @@ def fetch_urls(
     where = "WHERE " + " AND ".join(clauses) if clauses else ""
 
     if limit > 0:
-        limit_clause = " LIMIT ?"
+        limit_clause = "LIMIT ?"
         params.append(limit)
     else:
         limit_clause = ""
@@ -60,8 +61,9 @@ def fetch_urls(
     LEFT JOIN cloud_tab_devices d ON c.device_uuid = d.device_uuid
     {where}
     GROUP BY url
-    ORDER BY d.device_name NULLS LAST, c.position DESC;
+    ORDER BY d.device_name NULLS LAST, c.position DESC
     {limit_clause}
+    ;
     """
 
     try:
@@ -101,7 +103,6 @@ def open_all(urls: Iterable[str], controller, delay: float, new_tab: bool = True
     return count
 
 
-import subprocess
 
 def get_safari_tabs_state():
     script = """

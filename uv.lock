@@ -1,8 +1,8 @@
 version = 1
 revision = 2
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 
 [[package]]
 name = "safari-tabs"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
