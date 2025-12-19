@@ -4,8 +4,8 @@ version = "0.1.1"
 description = "A command-line tool for managing Safari iCloud tabs"
 readme = "README.md"
 requires-python = ">=3.9"
-license = "ACSL"
-license-file = "LICENSE"
+license-files = ["LICENSE"]
+license = "LicenseRef-Anti-Capitalist-1.4"
 keywords = ["safari", "icloud", "tabs", "browser", "macos"]
 authors = [
     { name = "Osvaldo Santana Neto", email = "safari-cloud-tabs@osantana.me" }
@@ -15,7 +15,6 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Intended Audience :: End Users/Desktop",
-    "License :: Other/Proprietary License",
     "Operating System :: MacOS :: MacOS X",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
