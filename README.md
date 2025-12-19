@@ -106,3 +106,30 @@ To contribute to the development of Safari Cloud Tabs:
 3. Make your changes and verify them.
 
 4. Submit a Pull Request.
+
+### Publishing to PyPI
+
+To publish a new version to PyPI:
+
+1. Build the package:
+   ```bash
+   uv build
+   ```
+
+2. Publish the package:
+   ```bash
+   uv publish
+   ```
+
+Note: `uv` does not automatically read your `~/.pypirc` file. You can provide
+the API token using the `UV_PUBLISH_TOKEN` environment variable or the `--token`
+argument:
+
+```bash
+# Using an environment variable
+export UV_PUBLISH_TOKEN=your-pypi-api-token
+uv publish
+
+# Or passing the token directly
+uv publish --token YOUR_PYPI_API_TOKEN
+```

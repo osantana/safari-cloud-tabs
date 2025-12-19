@@ -1,10 +1,11 @@
 [project]
 name = "safari-cloud-tabs"
-version = "0.1.0"
+version = "0.1.1"
 description = "A command-line tool for managing Safari iCloud tabs"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { file = "LICENSE" }
+license = "ACSL"
+license-file = "LICENSE"
 keywords = ["safari", "icloud", "tabs", "browser", "macos"]
 authors = [
     { name = "Osvaldo Santana Neto", email = "safari-cloud-tabs@osantana.me" }
